@@ -134,6 +134,13 @@ node --test test/zh_plugin.test.mjs
 
 ---
 
+## Contributors & Acknowledgments
+
+- **Maintainer**: [@dingdingbro](https://github.com/dingdingbro)
+- **AI Co-Development**: [Google Antigravity](https://antigravity.google) (co-engineered the zero-invasion official Plugin Sidecar architecture, isolated CDP runtime, self-updating dictionary loop, and automated test suite)
+
+---
+
 ## License
 
 Released under the [MIT License](./LICENSE).

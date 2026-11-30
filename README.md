@@ -138,6 +138,13 @@ Antigravity 需开启本地回环调试通道（`127.0.0.1` `DevToolsActivePort`
 
 ---
 
+## 贡献与致谢
+
+- **维护者**：[@dingdingbro](https://github.com/dingdingbro)
+- **AI 协作开发**：[Google Antigravity](https://antigravity.google)（协同完成官方 Plugin Sidecar 零侵入架构、CDP 隔离注入引擎、AI 词库自进化闭环与测试套件）
+
+---
+
 ## 开源协议
 
 基于 [MIT License](./LICENSE) 开源。
