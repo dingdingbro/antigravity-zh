@@ -1,0 +1,7 @@
+{
+  "name": "antigravity-zh",
+  "displayName": "简体中文汉化",
+  "version": "2.2.0",
+  "description": "零侵入官方 Plugin Sidecar 形态的 Antigravity 主界面简体中文动态汉化插件，支持免重启开关还原、双层词典无刷热更新与客户端升级 AI 词库自进化。",
+  "logo": "logo.svg"
+}

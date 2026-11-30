@@ -1,0 +1,34 @@
+name: Bug 反馈
+description: 反馈安装、冷启动重拉、热更新或 AI 同步相关问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options:
+        - macOS
+        - Linux
+        - Windows (Beta)
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: Antigravity 客户端版本
+      placeholder: 例如：2.36.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: 请描述遇到的现象、复现步骤以及侧栏「简体中文汉化」状态面板中显示的状态文案
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息（可选）
+      description: 如状态面板中「冷启动调试通道」或「主窗口 Origin 校验」状态（请勿粘贴个人隐私路径或令牌）

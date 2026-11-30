@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Validate dictionaries, regex patterns, baseline metadata, and 0% 4x redline
+        run: |
+          node --input-type=module -e '
+            import { existsSync, readdirSync, readFileSync } from "node:fs";
+            const dict = JSON.parse(readFileSync("zh_dict.json", "utf8"));
+            if (!dict || typeof dict !== "object" || Array.isArray(dict)) throw new Error("Invalid zh_dict.json");
+            const pats = JSON.parse(readFileSync("zh_patterns.json", "utf8"));
+            if (!Array.isArray(pats)) throw new Error("Invalid zh_patterns.json");
+            for (const [i, item] of pats.entries()) {
+              if (!Array.isArray(item) || item.length !== 2 || typeof item[0] !== "string" || typeof item[1] !== "string") {
+                throw new Error(`Invalid pattern at index ${i}`);
+              }
+              new RegExp(item[0]);
+            }
+            const baseline = JSON.parse(readFileSync("antigravity-zh/sidecars/zh_cn/dict_baseline.json", "utf8"));
+            if (!baseline?.adaptedVersion) throw new Error("Missing adaptedVersion in dict_baseline.json");
+            const items = readdirSync("antigravity-zh").sort();
+            if (JSON.stringify(items) !== JSON.stringify(["logo.svg", "plugin.json", "sidecars"])) {
+              throw new Error(`4x redline violation in antigravity-zh/: ${items.join(", ")}`);
+            }
+            console.log(`OK: ${Object.keys(dict).length} dict entries, ${pats.length} patterns, baseline v${baseline.adaptedVersion}`);
+          '
+
+      - name: Run unit and integration tests
+        run: node --test test/zh_plugin.test.mjs

@@ -1,0 +1,20 @@
+{
+  "command": "node",
+  "args": [
+    "server.mjs"
+  ],
+  "description": "Antigravity 主界面简体中文动态汉化（零侵入自包含，自动复用调试端口、双层词典无刷热更新与 AI 新词同步）",
+  "display_name": "简体中文汉化",
+  "has_web_ui": true,
+  "restart_policy": "always",
+  "ui_config": {
+    "display_name": "简体中文汉化",
+    "views": [
+      {
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "path": "/",
+        "title": "简体中文汉化"
+      }
+    ]
+  }
+}

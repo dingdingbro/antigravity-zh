@@ -1,0 +1,10 @@
+# Local self-contained runtime state, compiled cache, and local AI dictionary overlay
+state/
+
+# Temporary scratch scripts
+.tmp/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log

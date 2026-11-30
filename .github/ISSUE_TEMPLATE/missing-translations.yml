@@ -1,0 +1,27 @@
+name: 漏翻词条 / 译文改进
+description: 反馈 Antigravity 新版本漏翻英文，或建议更地道的中文翻译
+title: "[译文] "
+labels: ["translation"]
+body:
+  - type: input
+    id: app_version
+    attributes:
+      label: Antigravity 客户端版本
+      placeholder: 例如：2.37.0
+    validations:
+      required: true
+  - type: textarea
+    id: strings
+    attributes:
+      label: 漏翻英文列表或 `state/pending-strings.json` 内容
+      description: 可直接粘贴捕获到的英文词条或 `state/pending-strings.json` 中的 `items` 数组
+      placeholder: |
+        - Auto-compact threshold
+        - Resume conversations on launch
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议译文（可选）
+      placeholder: 例如：Auto-compact threshold -> 自动压缩阈值
